@@ -94,3 +94,8 @@ def test_snake_match_false() -> None:
     assert snake.match("TYPE ERROR") is False
     assert snake.match("Attribute Error") is False
     assert snake.match("File not found error") is False
+
+
+def test_match_respects_disabled_punctuation_stripping() -> None:
+    assert snake.match("hello!", strip_punctuation=False)
+    assert not snake.match("hello!", strip_punctuation=True)
